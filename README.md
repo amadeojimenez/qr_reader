@@ -1,35 +1,48 @@
-- (DONE am) poner el seguro para QRs leidos muy seguidos en el BE
-- nos van a pasar una lista con unos especiales que tienene que firmar algo, pedir
-- (DONE diego) preparar nueva interacción para gente que tiene que firmar (solo cuando entran por primera vez)
-- (DONE Junki => copiar html https://github.com/IAMJUNKI/QRCreator ) generar 100 QRs de alguna manera para hacer una prueba
-- (DONE am) hablar con los proveedores para que nos pasen la lista
+# QR Reader Project
 
-- (DONE am) loggers, problema con tamaño de payload
+## Completed Tasks ✅
 
-- (DONE junki) mas grande el mensaje
+### Security & Authentication
+- Added security measures for frequently scanned QRs in the backend
+- Implemented hash functionality
+- Added device tracking
+- Cloud deployment completed
+- PM2 process manager implemented
+- Domain configuration completed
 
-- QUITAR el log del .min!! (solo en produccion)
-- (Junki lo bajé a 2 mins pero podemos reducir)bajar el tiempo de sleep:
-- (Junki desactivado el escaneo y desbloquea el scanner al salir de sleepMode)
-- ( DONE am )pregunta: sleep cierra el QR? -- no , ahora sí qr.stop()
+### User Experience & Interface
+- Increased message size
+- Improved offline functionality
+- Added header and color coding based on entry/exit
+- Implemented installation app and home screen
+- Enhanced login error handling (redirects to /login on failure)
 
-- (DONE amadeo) hash
-- (DONe amadeo) anadir device
+### Database & Logging
+- Implemented database logging
+- Added merge strategy for local and server databases
+- Fixed logger payload size issues
 
-- (DONE junki) si login falla que no salga el error, que recargue /login
+### QR Functionality
+- Generated 100 test QRs
+- Implemented QR sleep mode with proper scanner handling
+- Added signature requirement for first-time users
+- Added dual buttons for signature and confirmation
 
-- --then  a await y erro handling
+### Infrastructure
+- Cloud deployment completed
+- PM2 process manager implemented
+- Domain configuration completed
 
-- (DONE am) Cloud
-- (DONE am) pm2
-- (DONE am) dominio?
+## Maintenance Instructions
 
-- (DONE am) Install app - pantalla de inicio ?
+### Instance Management
+1. Restart the instance
+2. Update IP in Route53
+3. Renew IP in SSH config and FileZilla
+4. Renew certificates: `certbot --nginx`
 
-- (DONE am) Logs en base de datos
-
-- (DONE am) Estetica con header y color en funcion de entrada/salida
-
-- (DONE junki) offline,
-- (DONE am) estrategia merge para merge local y server dbs
-- (DONE JUNki) dos botones para la firma y confirmar que está firmado para registrar la entrada.
+### Configuration Updates
+1. Modify `jwt.js` to update user and password
+2. Update `client/inicio/src/js/inicio.js`:
+   - Modify array of users exempt from signing
+   - Update QR validation conditions (URL and ID limits)

@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const usersjwtsecret = 'secretooaosadjfjadsfojasdofiasd';
 
 const _username = 'camaracomercio';
-const _password = 'entrar01'
+const _password = 'entrar2025'
 
 
 async function login(req, res, next) {
