@@ -463,7 +463,7 @@ $(document).ready(function () {
 
     const checkIfMustSign = (idUser) => {
 
-        const must_sign_array = { 1230: true, 792: true, 1259: true, 1036: true, 901: true, 1256: true, 355: true, 972: true, 830: true, 907: true, 520: true, 1234: true, 835: true, 951: true, 932: true, 30: true, 667: true, 1096: true, 690: true, 1091: true, 524: true, 1080: true, 209: true, 545: true, 1100: true, 624: true, 219: true, 220: true, 1333: true, 1221: true, 777: true, 1226: true, 457: true, 1423: true, 1117: true, 1317: true, 32: true, 1105: true, 1037: true, 862: true, 1160: true, 1112: true, 1327: true, 1575: true, 1255: true, 1050: true, 1143: true, 1233: true, 1268: true, 1099: true, 1120: true, 1153: true, 585: true, 784: true, 1422: true, 622: true, 1157: true, 802: true, 891: true, 589: true, 829: true, 1150: true, 686: true, 134: true, 699: true, 1210: true, 1264: true, 705: true, 786: true, 1413: true, 544: true, 211: true, 1483: true, 1161: true, 1263: true, 1101: true, 574: true, 1269: true, 1410: true, 605: true, 996: true, 611: true, 728: true, 697: true, 896: true, 1414: true, 1243: true, 1266: true, 1085: true, 691: true, 958: true, 594: true, 937: true, 588: true, 413: true, 790: true, 685: true, 864: true, 689: true, 943: true, 271: true, 1124: true, 849: true, 523: true, 884: true, 518: true, 593: true, 921: true, 309: true, 164: true, 866: true, 971: true, 591: true, 1435: true, 964: true, 773: true, 687: true, 623: true }
+        const must_sign_array = { 1:true, 1230: true, 792: true, 1259: true, 1036: true, 901: true, 1256: true, 355: true, 972: true, 830: true, 907: true, 520: true, 1234: true, 835: true, 951: true, 932: true, 30: true, 667: true, 1096: true, 690: true, 1091: true, 524: true, 1080: true, 209: true, 545: true, 1100: true, 624: true, 219: true, 220: true, 1333: true, 1221: true, 777: true, 1226: true, 457: true, 1423: true, 1117: true, 1317: true, 32: true, 1105: true, 1037: true, 862: true, 1160: true, 1112: true, 1327: true, 1575: true, 1255: true, 1050: true, 1143: true, 1233: true, 1268: true, 1099: true, 1120: true, 1153: true, 585: true, 784: true, 1422: true, 622: true, 1157: true, 802: true, 891: true, 589: true, 829: true, 1150: true, 686: true, 134: true, 699: true, 1210: true, 1264: true, 705: true, 786: true, 1413: true, 544: true, 211: true, 1483: true, 1161: true, 1263: true, 1101: true, 574: true, 1269: true, 1410: true, 605: true, 996: true, 611: true, 728: true, 697: true, 896: true, 1414: true, 1243: true, 1266: true, 1085: true, 691: true, 958: true, 594: true, 937: true, 588: true, 413: true, 790: true, 685: true, 864: true, 689: true, 943: true, 271: true, 1124: true, 849: true, 523: true, 884: true, 518: true, 593: true, 921: true, 309: true, 164: true, 866: true, 971: true, 591: true, 1435: true, 964: true, 773: true, 687: true, 623: true }
         log('must_sign_array[idUser]', must_sign_array[idUser])
         return must_sign_array[idUser];
     }
@@ -574,7 +574,7 @@ $(document).ready(function () {
                     return /^\d+$/.test(value);
                 }
                 log('isNumeric(idMatch)', isNumeric(idMatch))
-                if (qrUrl !== "https://www.camarabadajoz.es/talentday/" || !idMatch || !isNumeric(idMatch) || parseInt(idMatch) > 1860) {
+                if (qrUrl !== "https://www.camarabadajoz.es/talentday-experience/" || !idMatch || !isNumeric(idMatch) || parseInt(idMatch) > 360) {
                     blockScanner('QR inválido!', 'rgba(255, 0, 0, 0.5)');
                     audioUnvalidated.play();
                     return;
