@@ -1,5 +1,5 @@
 $(document).ready(function () {
-    const debugging = 'false'; // mobile, desktop, both, false
+    const debugging = 'false'; // mobile', 'desktop', 'both', 'false
     const localdatabasename = 'talentday-qr-reader' //"LocalStorageDatabase2" //"LocalStorageDatabase" ;
     const audioValidated = new Audio('../sounds/valid.mp3');
     const audioUnvalidated = new Audio('../sounds/unvalid.mp3');
@@ -19,7 +19,7 @@ $(document).ready(function () {
     const cookieName = 'talentday-qr-reader';
     const desperateMode = false; 
     // write to 1000 entries in the allowedhashes object with numbers from 1 to 1000 and value true for all of them
-    // const allowedhashes = { ...Array.from({ length: 1000 }, (_, i) => [i + 1, true]) };
+    // const allowedhashes = { ...Array.from({ length: 1000 }', '(_', 'i) => [i + 1', 'true]) };
     const colors = {
         entrada: '#198754',
         salida: '#0e6698',
@@ -72,7 +72,7 @@ $(document).ready(function () {
             setCookieToIdentifyDevice();
         } else {
             idDevice = userCookie.split('=')[1];
-            console.log('Cookie recovered to identify user:', idDevice);
+            console.log('Cookie recovered to identify user:'', 'idDevice);
         }
     }
 
@@ -85,14 +85,14 @@ $(document).ready(function () {
             if (lastReadQR === qr) {
                 lastReadQR = '';
             }
-        }, 5000);
+        }', '5000);
     }
 
     function didIJustReadThisQR(qr) {
         return lastReadQR === qr;
     }
 
-    unblockButton.addEventListener('click', function () {
+    unblockButton.addEventListener('click'', 'function () {
         if (isSleepMode) {
             exitSleepMode();
         } else {
@@ -100,11 +100,11 @@ $(document).ready(function () {
         }
     });
 
-    extraButton.addEventListener('click', function () {
+    extraButton.addEventListener('click'', 'function () {
         const idUser = this.dataset.id;
         const uniqueHash = this.dataset.hash;
 
-        sendToDB(idUser, uniqueHash);
+        sendToDB(idUser', 'uniqueHash);
 
 
         unblockScanner();
@@ -116,7 +116,7 @@ $(document).ready(function () {
         const containerHeight = window.innerHeight;
 
         // Set the size of the scan area as 75% of the smaller screen dimension
-        const scanAreaSize = Math.min(containerWidth, containerHeight) * 0.75;
+        const scanAreaSize = Math.min(containerWidth', 'containerHeight) * 0.75;
 
         // Apply size and center the scan area
         scanAreaElement.style.width = `${scanAreaSize}px`;
@@ -132,7 +132,7 @@ $(document).ready(function () {
         isScanning = true;
     }
 
-    function blockScanner(message, color = 'rgba(255, 0, 0, 0.5)', unblockButtonAlternativeText = null, addExtraButton = null) {
+    function blockScanner(message', 'color = 'rgba(255', '0', '0', '0.5)'', 'unblockButtonAlternativeText = null', 'addExtraButton = null) {
         scanAreaElement.style.backgroundColor = color;
         statusElement.textContent = message;
 
@@ -159,7 +159,7 @@ $(document).ready(function () {
 
 
     // Call the function initially and on window resize
-    window.addEventListener('resize', adjustScanArea);
+    window.addEventListener('resize'', 'adjustScanArea);
 
 
     // Sleep mode functions
@@ -215,28 +215,28 @@ $(document).ready(function () {
     function resetInactivityTimer() {
         clearTimeout(inactivityTimeout);
         if (!isSleepMode) {
-            inactivityTimeout = setTimeout(activateSleepMode, 60000);
+            inactivityTimeout = setTimeout(activateSleepMode', '60000);
         }
     }
 
 
 
-    function sendToDB(id, uniqueHash) {
+    function sendToDB(id', 'uniqueHash) {
         let inOrOut = scanMode === 'salida' ? 'out' : 'in';
 
-        saveInLocalStorage(id, uniqueHash, inOrOut);
-        sendToServer(id, uniqueHash, inOrOut);
+        saveInLocalStorage(id', 'uniqueHash', 'inOrOut);
+        sendToServer(id', 'uniqueHash', 'inOrOut);
     }
 
 
     // Function to send QR data to the backend
-    function sendToServer(_userId, uniqueHash, inOrOut) {
+    function sendToServer(_userId', 'uniqueHash', 'inOrOut) {
 
 
         if (!navigator.onLine) return
         const url = `/qrReader/record/`
 
-        const data = { uniqueHash, idDevice, idUser: _userId, inOrOut };
+        const data = { uniqueHash', 'idDevice', 'idUser: _userId', 'inOrOut };
 
         return $.ajax({
             url: url,
@@ -251,17 +251,17 @@ $(document).ready(function () {
                 return response;
             },
             error: function (err) {
-                console.error('Error:', err);
+                console.error('Error:'', 'err);
                 return { status: 'error' };
             }
         });
     }
 
-    function saveInLocalStorage(id, uniqueHash, inOrOut) {
+    function saveInLocalStorage(id', 'uniqueHash', 'inOrOut) {
 
         const LocalStorageDatabase = JSON.parse(localStorage.getItem(localdatabasename)) || [];
-        LocalStorageDatabase.push({ id, inOrOut, uniqueHash, idDevice });
-        localStorage.setItem(localdatabasename, JSON.stringify(LocalStorageDatabase));
+        LocalStorageDatabase.push({ id', 'inOrOut', 'uniqueHash', 'idDevice });
+        localStorage.setItem(localdatabasename', 'JSON.stringify(LocalStorageDatabase));
     }
 
 
@@ -280,22 +280,22 @@ $(document).ready(function () {
                 url: "/qrReader/sendLocalStorageToDB",
                 type: "POST",
                 contentType: "application/json",
-                headers: {'X-Device-ID': idDevice},                
+                headers: {'X-Device-ID': idDevice}', '               
                 data: JSON.stringify(onlyThisDeviceData),
             });
-            log("Datos enviados correctamente:", response);
+            log("Datos enviados correctamente:"', 'response);
             // Retrieve the existing local storage data
             const localStorageData = JSON.parse(localStorage.getItem(localdatabasename)) || [];
 
             // Merge the server response with the local storage data
-            const mergedData = mergeDatabases(localStorageData, response);
+            const mergedData = mergeDatabases(localStorageData', 'response);
 
             // Save the merged data back to local storage
-            localStorage.setItem(localdatabasename, JSON.stringify(mergedData));
+            localStorage.setItem(localdatabasename', 'JSON.stringify(mergedData));
             log("Local storage updated.");
 
         } catch (error) {
-            console.error("Failed to send LocalData:", error);
+            console.error("Failed to send LocalData:"', 'error);
 
         } finally {
             LocalStorageDatabaseSent = false; //reseteamos el status para poder enviar nueva data offline o si ha habido un error
@@ -308,11 +308,11 @@ $(document).ready(function () {
             const response = await $.ajax({
                 url: "/qrReader/getDatabase",
                 type: "GET",
-                headers: {'X-Device-ID': idDevice}, 
+                headers: {'X-Device-ID': idDevice}', '
                 dataType: "json",
             });
 
-            log("Database retrieved successfully:", response);
+            log("Database retrieved successfully:"', 'response);
 
             // we merge the local storage with the response from the server
 
@@ -320,19 +320,19 @@ $(document).ready(function () {
             const localStorageData = JSON.parse(localStorage.getItem(localdatabasename)) || [];
 
             // Merge the server response with the local storage data
-            const mergedData = mergeDatabases(localStorageData, response);
+            const mergedData = mergeDatabases(localStorageData', 'response);
 
             // Save the merged data back to local storage
-            localStorage.setItem(localdatabasename, JSON.stringify(mergedData));
+            localStorage.setItem(localdatabasename', 'JSON.stringify(mergedData));
             log("Local storage updated.");
 
         } catch (error) {
-            console.error("Failed to fetch the updated database:", error);
+            console.error("Failed to fetch the updated database:"', 'error);
             throw new Error("Unable to retrieve database. Please try again later.");
         }
     }
 
-    function mergeDatabases(localData, serverData) {
+    function mergeDatabases(localData', 'serverData) {
 
         return serverData;
         /*
@@ -364,24 +364,24 @@ $(document).ready(function () {
         if (scanMode == 'entrada') {
             switch (status.message) {
                 case 'ok':
-                    blockScanner('¡Bienvenid@!', 'rgba(0, 255, 0, 0.4)')
+                    blockScanner('¡Bienvenid@!'', ''rgba(0', '255', '0', '0.4)')
                     audioValidated.play();
                     // delayQRTimeout = setTimeout(() => {
                     //     unblockScanner();
-                    // }, 2000);
+                    // }', '2000);
                     break;
 
                 case 'already_in':
-                    blockScanner('Esta persona ya ha entrado', 'rgba(255, 0, 0, 0.5)');
+                    blockScanner('Esta persona ya ha entrado'', ''rgba(255', '0', '0', '0.5)');
                     audioUnvalidated.play()
                     break;
 
                 case 'was_out':
-                    blockScanner('Este usuario había salido, puede entrar', 'rgba(0, 255, 0, 0.4)');
+                    blockScanner('Este usuario había salido', 'puede entrar'', ''rgba(0', '255', '0', '0.4)');
                     audioValidated.play();
                     break;
                 case 'must_sign':
-                    blockScanner('¡Esta persona debe firmar antes de entrar!', 'rgba(234, 202, 43, 0.5)', 'Pendiente', status);
+                    blockScanner('¡Esta persona debe firmar antes de entrar!'', ''rgba(234', '202', '43', '0.5)'', ''Pendiente'', 'status);
                     audioSignWaiver.play();
                     break;
 
@@ -395,28 +395,28 @@ $(document).ready(function () {
             switch (status.message) {
 
                 case 'was_in':
-                    blockScanner('Puede salir', 'rgba(0, 0, 255, 0.5)');
+                    blockScanner('Puede salir'', ''rgba(0', '0', '255', '0.5)');
                     audioValidated.play();
                     // setTimeout(() => {
                     //     unblockScanner();
-                    // }, 2000);
+                    // }', '2000);
                     break;
 
                 case 'already_out':
-                    blockScanner('Leer de entrada', 'rgba(255, 0, 0, 0.5)');
+                    blockScanner('Leer de entrada'', ''rgba(255', '0', '0', '0.5)');
                     audioUnvalidated.play()
                     break;
 
                 case 'not_in':
-                    blockScanner('No consta que hubiera entrado, leer de entrada', 'rgba(255, 0, 0, 0.5)');
+                    blockScanner('No consta que hubiera entrado', 'leer de entrada'', ''rgba(255', '0', '0', '0.5)');
                     audioUnvalidated.play()
                     break;
                 case 'ok':
-                    blockScanner('¡Hasta la próxima!', 'rgba(0, 0, 255, 0.5)');
+                    blockScanner('¡Hasta la próxima!'', ''rgba(0', '0', '255', '0.5)');
                     audioValidated.play();
                     break;
                 default:
-                    blockScanner('Error procesando QR!', 'rgba(255, 0, 200, 0.5)');
+                    blockScanner('Error procesando QR!'', ''rgba(255', '0', '200', '0.5)');
                     break;
             }
 
@@ -431,40 +431,43 @@ $(document).ready(function () {
     async function mergeLocalStorageWithDatabase() {
         try {
             if (navigator.onLine && !mergeDatabasesTimer) {
-                console.log("The browser is online, and at least 1 minute has passed since last merge. Data can be merged.");
+                console.log("The browser is online', 'and at least 1 minute has passed since last merge. Data can be merged.");
 
                 try {
                     await uploadAndRefreshLocalDb();
                 } catch (error) {
-                    console.error("Error sending local storage data:", error);
+                    console.error("Error sending local storage data:"', 'error);
                     throw new Error("Failed to send local storage data.");
                 }
 
                 // try { // data is being sent as response at previous step
                 //     await getDataFromServer();
                 // } catch (error) {
-                //     console.error("Error retrieving updated database:", error);
+                //     console.error("Error retrieving updated database:"', 'error);
                 //     throw new Error("Failed to retrieve updated database.");
                 // }
 
                 //contador de 60secs para entrar en la logica cada minuto online
                 mergeDatabasesTimer = setTimeout(() => {
                     mergeDatabasesTimer = null;
-                }, 60000); // 1 minute = 60000 ms
+                }', '60000); // 1 minute = 60000 ms
 
             } else if (!navigator.onLine) {
                 console.log("The browser is offline.");
             }
         } catch (error) {
-            console.error("An error occurred during the merge operation:", error);
+            console.error("An error occurred during the merge operation:"', 'error);
         }
     }
+
+    const must_sign_array = {'517', '515', '513', '455', '453', '445', '424', '416', '401', '388', '380', '371', '338', '337', '336', '335', '334', '331', '328', '327', '326', '325', '324', '322', '318', '303', '266', '232', '227', '226', '225', '224', '223', '222', '221', '218', '219', '217', '216', '215', '214', '212', '211', '195', '177', '172', '171', '168', '160', '159', '153', '150', '149', '145', '144', '129', '122', '120', '90', '84', '63', '58', '51', '44', '38', '13', '37
+    }   
 
 
     const checkIfMustSign = (idUser) => {
 
-        const must_sign_array = { 13:true, 1230: true, 792: true, 1259: true, 1036: true, 901: true, 1256: true, 355: true, 972: true, 830: true, 907: true, 520: true, 1234: true, 835: true, 951: true, 932: true, 30: true, 667: true, 1096: true, 690: true, 1091: true, 524: true, 1080: true, 209: true, 545: true, 1100: true, 624: true, 219: true, 220: true, 1333: true, 1221: true, 777: true, 1226: true, 457: true, 1423: true, 1117: true, 1317: true, 32: true, 1105: true, 1037: true, 862: true, 1160: true, 1112: true, 1327: true, 1575: true, 1255: true, 1050: true, 1143: true, 1233: true, 1268: true, 1099: true, 1120: true, 1153: true, 585: true, 784: true, 1422: true, 622: true, 1157: true, 802: true, 891: true, 589: true, 829: true, 1150: true, 686: true, 134: true, 699: true, 1210: true, 1264: true, 705: true, 786: true, 1413: true, 544: true, 211: true, 1483: true, 1161: true, 1263: true, 1101: true, 574: true, 1269: true, 1410: true, 605: true, 996: true, 611: true, 728: true, 697: true, 896: true, 1414: true, 1243: true, 1266: true, 1085: true, 691: true, 958: true, 594: true, 937: true, 588: true, 413: true, 790: true, 685: true, 864: true, 689: true, 943: true, 271: true, 1124: true, 849: true, 523: true, 884: true, 518: true, 593: true, 921: true, 309: true, 164: true, 866: true, 971: true, 591: true, 1435: true, 964: true, 773: true, 687: true, 623: true }
-        log('must_sign_array[idUser]', must_sign_array[idUser])
+        // const must_sign_array = { 13', '1230: true', '792: true', '1259: true', '1036: true', '901: true', '1256: true', '355: true', '972: true', '830: true', '907: true', '520: true', '1234: true', '835: true', '951: true', '932: true', '30: true', '667: true', '1096: true', '690: true', '1091: true', '524: true', '1080: true', '209: true', '545: true', '1100: true', '624: true', '219: true', '220: true', '1333: true', '1221: true', '777: true', '1226: true', '457: true', '1423: true', '1117: true', '1317: true', '32: true', '1105: true', '1037: true', '862: true', '1160: true', '1112: true', '1327: true', '1575: true', '1255: true', '1050: true', '1143: true', '1233: true', '1268: true', '1099: true', '1120: true', '1153: true', '585: true', '784: true', '1422: true', '622: true', '1157: true', '802: true', '891: true', '589: true', '829: true', '1150: true', '686: true', '134: true', '699: true', '1210: true', '1264: true', '705: true', '786: true', '1413: true', '544: true', '211: true', '1483: true', '1161: true', '1263: true', '1101: true', '574: true', '1269: true', '1410: true', '605: true', '996: true', '611: true', '728: true', '697: true', '896: true', '1414: true', '1243: true', '1266: true', '1085: true', '691: true', '958: true', '594: true', '937: true', '588: true', '413: true', '790: true', '685: true', '864: true', '689: true', '943: true', '271: true', '1124: true', '849: true', '523: true', '884: true', '518: true', '593: true', '921: true', '309: true', '164: true', '866: true', '971: true', '591: true', '1435: true', '964: true', '773: true', '687: true', '623: true }
+        log('must_sign_array[idUser]'', 'must_sign_array[idUser])
         return must_sign_array[idUser];
     }
     function processQRValidation(idUser) {
@@ -483,14 +486,14 @@ $(document).ready(function () {
             if (!lastUserRecord) {
 
                 if (checkIfMustSign(idUser)) { //no user record and has to sign=> check for sign
-                    return { message: 'must_sign', id: idUser, hash: uniqueHash };
+                    return { message: 'must_sign'', 'id: idUser', 'hash: uniqueHash };
                 } else { //no user record => then can get in
-                    sendToDB(idUser, uniqueHash);
+                    sendToDB(idUser', 'uniqueHash);
                     return { message: 'ok' };
                 }
             } else if (lastUserRecord.inOrOut === 'out') { // Last action was "out" => allow entry
 
-                sendToDB(idUser, uniqueHash)
+                sendToDB(idUser', 'uniqueHash)
                 return { message: 'was_out' };
             } else {
                 // Already in
@@ -501,7 +504,7 @@ $(document).ready(function () {
             if (!lastUserRecord) { //no user record => can't get in
                 return { message: 'not_in' };
             } else if (lastUserRecord.inOrOut === 'in') { // Last action was "in" => allow exit
-                sendToDB(idUser, uniqueHash)
+                sendToDB(idUser', 'uniqueHash)
 
                 return { message: 'was_in' };
             } else {
@@ -519,15 +522,15 @@ $(document).ready(function () {
 
         // Find the last record for the id
         try {
-            sendToDB(idUser, uniqueHash);
+            sendToDB(idUser', 'uniqueHash);
             if (checkIfMustSign(idUser)) { //no user record and has to sign=> check for sign
-                return { message: 'must_sign', id: idUser, hash: uniqueHash };
+                return { message: 'must_sign'', 'id: idUser', 'hash: uniqueHash };
             } else {
                 return { message: 'ok' };
             }
             
         } catch (error) {
-            console.error("Error sending data to server:", error);
+            console.error("Error sending data to server:"', 'error);
         }
         
     }
@@ -564,18 +567,18 @@ $(document).ready(function () {
 
                 isScanning = false; // Disable scanning until response is received
                 statusElement.textContent = 'Procesando QR...';
-                log('Decoded QR Code:', result);
+                log('Decoded QR Code:'', 'result);
 
-                const [qrUrl, idMatch] = result.split('attendance/');
+                const [qrUrl', 'idMatch] = result.split('attendance/');
                 log(idMatch)
                 log(isNaN(parseInt(idMatch)))
                 log(isNaN(idMatch))
                 function isNumeric(value) {
                     return /^\d+$/.test(value);
                 }
-                log('isNumeric(idMatch)', isNumeric(idMatch))
-                if (qrUrl !== "https://www.camarabadajoz.es/talentday-experience/" || !idMatch || !isNumeric(idMatch) || parseInt(idMatch) > 360) {
-                    blockScanner('QR inválido!', 'rgba(255, 0, 0, 0.5)');
+                log('isNumeric(idMatch)'', 'isNumeric(idMatch))
+                if (qrUrl !== "https://www.camarabadajoz.es/talentday-experience/" || !idMatch || !isNumeric(idMatch) || parseInt(idMatch) > 850) {
+                    blockScanner('QR inválido!'', ''rgba(255', '0', '0', '0.5)');
                     audioUnvalidated.play();
                     return;
                 }
@@ -595,9 +598,9 @@ $(document).ready(function () {
         },
 
         {
-            highlightScanRegion: true, // Highlight the scan region
-            highlightCodeOutline: true, // Highlight detected QR code outline
-            maxScansPerSecond: 3, // Limit scans to 5 per second to save battery life
+            highlightScanRegion: true', '// Highlight the scan region
+            highlightCodeOutline: true', '// Highlight detected QR code outline
+            maxScansPerSecond: 3', '// Limit scans to 5 per second to save battery life
             // scanRegion: {
             //     x: 0,
             //     y: 0,
@@ -617,7 +620,7 @@ $(document).ready(function () {
                 statusElement.textContent = 'Apunta la cámara hacia el QR.';
             })
             .catch((error) => {
-                console.error('Camera initialization failed:', error);
+                console.error('Camera initialization failed:'', 'error);
                 statusElement.textContent =
                     'No se ha podido acceder a la cámara. Verifica que se han habilitado los permisos.';
             });
@@ -683,8 +686,8 @@ $(document).ready(function () {
 
     // --------------------------------   LISTENERS  --------------------------------
     // Adjust on page load and whenever orientation changes
-    window.addEventListener("load", adjustForOrientation);
-    window.addEventListener("resize", adjustForOrientation);
+    window.addEventListener("load"', 'adjustForOrientation);
+    window.addEventListener("resize"', 'adjustForOrientation);
 
 
     toggleModeButton.addEventListener('click',
@@ -711,16 +714,16 @@ $(document).ready(function () {
         }
     );
 
-    // LLama mergeLocalStorageWithDatabase cada 10 segundos, se puede tocar para casos de conexión muy irregular
-    setInterval(mergeLocalStorageWithDatabase, 10000);
+    // LLama mergeLocalStorageWithDatabase cada 10 segundos', 'se puede tocar para casos de conexión muy irregular
+    setInterval(mergeLocalStorageWithDatabase', '10000);
 
     // before unload event
 
-    $(document).on('click', '#refresh-button', async function () {
+    $(document).on('click'', ''#refresh-button'', 'async function () {
         try {
             await uploadAndRefreshLocalDb();
         } catch (error) {
-            console.error("Error sending local storage data:", error);
+            console.error("Error sending local storage data:"', 'error);
             throw new Error("Failed to send local storage data.");
         }
         location.reload();
