@@ -2,6 +2,10 @@ const winston = require('winston')
 const debug = require('debug')('&:WINSTON_PRIVATELOGS')
 const PostgresTransport = require('./_PostgresTransport.js')
 
+const serializePayload = (payload) => JSON.stringify(payload, (key, value) =>
+    key.toLowerCase() === 'password' ? '[REDACTED]' : value
+)
+
 const _privateLogger = winston.createLogger({
     level: 'info',
     format: winston.format.json(),
@@ -29,7 +33,7 @@ const privateLogger = (req, res, next) => {
             statuscode: `${res.statusCode}`,
             method: req.method,
             endpoint: req.originalUrl,
-            payload: JSON.stringify(req.body),
+            payload: serializePayload(req.body),
             device_id: req.deviceId 
         }
         // debug(objectO);
@@ -52,7 +56,7 @@ const errorsLogger = (err, req, res, next) => {
             statuscode: `${res.statusCode}`,
             method: req.method,
             endpoint: req.originalUrl,
-            payload: JSON.stringify(req.body || {}),
+            payload: serializePayload(req.body || {}),
             device_id: req.deviceId,
             error: err.message,
 

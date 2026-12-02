@@ -43,6 +43,6 @@
 
 ### Configuration Updates
 1. Modify `jwt.js` to update user and password
-2. Update `client/inicio/src/js/inicio.js`:
-   - Modify array of users exempt from signing
-   - Update QR validation conditions (URL and ID limits)
+2. From the project directory, run `node stuff/generate-participant-qrs.js` to generate the scanner roster from `stuff/2026/asistentes copy.csv`. Pass a CSV path as the first argument to use a newer export.
+   - The export needs `Link QR` and `Needsyellow` columns. A dash requires a signature on first entry, and a date/time allows normal entry.
+   - Include the generated `server/data/participants.json` when deploying. The roster is ignored by Git and loaded when the signed-in scanner page opens or refreshes.

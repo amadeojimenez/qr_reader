@@ -2,10 +2,14 @@
 
 const debug = require('debug')('&:JWT:');
 const jwt = require('jsonwebtoken');
-const usersjwtsecret = 'secretooaosadjfjadsfojasdofiasd';
+const usersjwtsecret = process.env.JWT_SECRET;
 
-const _username = 'camaracomercio';
-const _password = 'entrar2025'
+const _username = process.env.APP_USERNAME;
+const _password = process.env.APP_PASSWORD;
+
+if (!usersjwtsecret || !_username || !_password) {
+  throw new Error('APP_USERNAME, APP_PASSWORD and JWT_SECRET must be configured');
+}
 
 
 async function login(req, res, next) {
@@ -13,8 +17,7 @@ async function login(req, res, next) {
     const { username, password } = req.body;
     // await services.checkPasswordUser(username, password);
     if (username !== _username || password !== _password) {
-      res.status(401).redirect('/login');
-      throw new Error('Invalid username or password');
+      return res.redirect('/login');
     }
     const accessToken = jwt.sign({ username }, usersjwtsecret, { expiresIn: '3d' });
 
@@ -36,7 +39,7 @@ async function isUserAuthenticated(req, res, next) {
     if (!accessToken) { throw new Error('You need to login'); }
 
     const { username } = jwt.verify(accessToken, usersjwtsecret);
-    if (!username) { throw new Error('You need to login'); }
+    if (username !== _username) { throw new Error('You need to login'); }
     next();
   } catch (error) {
     if (req.method === 'GET') {

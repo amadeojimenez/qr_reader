@@ -133,3 +133,7 @@ dist
 *.ignore
 
 *.DS_Store
+
+# Generated participant QR roster
+/server/data/participants.json
+/server/data/participants.json.*.tmp
